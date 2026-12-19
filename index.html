@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Pagal ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:white;font-family:Arial,sans-serif;background:radial-gradient(circle at 15% 10%,#42205e,transparent 34%),radial-gradient(circle at 90% 85%,#54203f,transparent 30%),linear-gradient(145deg,#10091e,#21102f 65%,#130b22)}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.6;background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 80px 120px,#fff,transparent),radial-gradient(2px 2px at 160px 70px,#ffd4e5,transparent);background-size:260px 220px}
+main{width:min(680px,92%);margin:auto;padding:35px 0}
+.top{text-align:center;padding:20px 10px}
+.pill{display:inline-block;border:1px solid #ffffff35;background:#ffffff12;border-radius:30px;padding:9px 15px;font-size:12px;letter-spacing:2px;color:#f9c8df}
+h1{font-size:clamp(36px,9vw,58px);line-height:1.1}
+h1 span{color:#ff77ad}
+.sub{color:#d9cce9;line-height:1.7}
+.card{margin:22px 0;background:linear-gradient(145deg,#ffffff19,#ffffff09);border:1px solid #ffffff30;border-radius:24px;padding:23px;box-shadow:0 18px 60px #0005}
+.heart{font-size:45px;animation:beat 1.3s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+h2{color:#ffd0e2}
+p{color:#eee5f5;line-height:1.85;font-size:15px}
+.tag{color:#ffb7d2;font-weight:bold}
+.center{text-align:center}
+button{border:0;border-radius:30px;padding:15px 23px;font-size:15px;font-weight:bold;color:#28112a;background:linear-gradient(100deg,#ff9fc4,#e2baff);cursor:pointer}
+.hidden{display:none!important}
+#secret{margin-top:20px;animation:pop .5s ease}
+@keyframes pop{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:#c6b4d7;font-size:12px;padding:20px}
+.float{position:fixed;bottom:-30px;animation:rise 4s linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+<header class="top">
+<div class="pill">A LITTLE SURPRISE FOR YOU</div>
+<div class="heart">❤️</div>
+<h1>To my favourite<br><span>pagal sister</span></h1>
+<div class="sub">Thodi si nok-jhok, dher saara pyaar…<br>aur lifetime ki free pareshani 😂</div>
+</header>
+
+<section class="card">
+<h2>Sun madam… 💌</h2>
+<p>Yrrr meri behen ke baare mein kya hi bolu 😂❤️ kabhi kabhi lagta hai bhagwan ne ise banate time extra drama daal diya tha 😭😂 har baat pe ladna, mujhe pareshan karna aur bina baat ke gussa hona iski daily routine hai. Lekin sach bolu toh iske bina life bhi boring ho jayegi.</p>
+<p>Chahe kitni bhi ladai ho jaye par koi isko kuch bole toh sabse pehle mai khada milunga. ❤️</p>
+<p>Aur haan ek baat aur madam apne ex ko lekar itna bhi serious mat hua karo 😂 us bande ko dekh ke lagta tha bhagwan dimag dena bhul gaye aur attitude pura bhar diya 💀😂. Bhai tere jaisi ladki milna kismat ki baat thi aur usne usko bhi apni harkato se gawa diya. Koi na, uska loss hai tera nahi 😂.</p>
+<p>Bas khush raha kar, jyada dimag mat khaya kar mera aur apni smile kabhi mat khona. Tu pagal hai, annoying hai but meri <span class="tag">favourite pagal</span> hai. Love you behen ❤️🫂</p>
+</section>
+
+<section class="card center">
+<div style="font-size:36px">🎁</div>
+<h2>Ek chhota sa surprise aur hai…</h2>
+<p>Button dabaa, madam. Zyada attitude mat dikhana 😂</p>
+<button id="reveal" type="button">Open your surprise ❤️</button>
+<div id="secret" class="hidden">
+<div style="font-size:40px">🫶✨</div>
+<h2>Tu hamesha special rahegi!</h2>
+<p>Chahe duniya idhar ki udhar ho jaye, tera bhai tere saath hai. Aur haan… treat pending hai, yaad rakhna! 😂</p>
+<button id="hearts">More pyaar ❤️</button>
+</div>
+</section>
+<footer>Made with love, nok-jhok & unlimited sibling drama ❤️</footer>
+</main>
+
+<script>
+function burst(n){
+const symbols=['❤️','💖','💕','✨','🫶'];
+for(let i=0;i<n;i++){
+const el=document.createElement('span');
+el.className='float';
+el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+el.style.left=Math.random()*100+'vw';
+el.style.fontSize=(18+Math.random()*22)+'px';
+el.style.animationDuration=(3+Math.random()*3)+'s';
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),6200);
+}
+}
+document.getElementById('reveal').addEventListener('click',function(){
+document.getElementById('secret').classList.remove('hidden');
+this.textContent='Surprise opened 🥰';
+this.disabled=true;
+burst(25);
+});
+document.getElementById('hearts').addEventListener('click',()=>burst(35));
+</script>
+</body>
+</html>
